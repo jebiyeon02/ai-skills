@@ -1,0 +1,4 @@
+interface:
+  display_name: "하루들 PR 작성"
+  short_description: "하루들 팀 톤으로 프론트엔드 PR 초안을 작성합니다"
+  default_prompt: "Use $harudle-pr-writer to draft a Harudle frontend pull request."

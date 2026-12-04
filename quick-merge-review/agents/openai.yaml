@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quick Merge Review"
+  short_description: "머지 전 치명적 오류와 기능 회귀만 빠르게 점검합니다"
+  default_prompt: "Use $quick-merge-review to inspect the current branch for merge-blocking bugs and regressions."

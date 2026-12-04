@@ -1,0 +1,7 @@
+interface:
+  display_name: "Root Clean Code Review"
+  short_description: "루트식 실용 클린코드 리뷰와 멘토링"
+  default_prompt: "Use $root-clean-code-review to review this code with Root-style practical clean-code mentoring."
+
+policy:
+  allow_implicit_invocation: true
