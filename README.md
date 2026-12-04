@@ -9,6 +9,7 @@
 | [harudle-pr-writer](harudle-pr-writer/SKILL.md) | 하루들 프론트엔드 PR을 팀 톤으로 쓴다. 제목과 소제목을 먼저 확인받는다 |
 | [eli5](eli5/SKILL.md) | 어려운 개념과 절차를 쉬운 한국어로 설명한다. 사용자 수준에 맞춰 깊이를 조절한다 |
 | [into](into/SKILL.md) | PR, 저장소, 논문, 개념 같은 자료를 종류에 맞는 순서로 설명한다. 퀴즈와 커리큘럼도 만든다 |
+| [visualize](visualize/SKILL.md) | 내용을 인터랙티브 HTML 한 장으로 만든다. 슬라이드, 흐름도, 타임라인, 비교표 등 |
 
 ## 연결
 
@@ -19,6 +20,7 @@ for s in root-clean-code-review quick-merge-review harudle-pr-writer eli5 into; 
   ln -s "$PWD/$s" ~/.codex/skills/$s
   ln -s "$PWD/$s" ~/.claude/skills/$s
 done
+ln -s "$PWD/visualize" ~/.claude/skills/visualize  # 공부용 시각화는 Claude Code에서만 쓴다
 ```
 
 ## 가져온 스킬
@@ -26,3 +28,4 @@ done
 | 스킬 | 원본 | 라이선스 |
 |---|---|---|
 | into | [jha0313/skills_repo](https://github.com/jha0313/skills_repo/tree/main/into) `7bc2f56`(2026-11-25) | MIT, [into/LICENSE](into/LICENSE) |
+| visualize | [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize) `skills/visualize`, `3010770`(2026-03-06) | MIT, [visualize/LICENSE](visualize/LICENSE) |
