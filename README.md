@@ -11,13 +11,14 @@
 | [korean-ste](korean-ste/SKILL.md) | 한국어 글을 ASD-STE100 방식 문장 규칙으로 쓰거나 고친다. 한 문장 한 생각, 피동과 지시어 금지 |
 | [into](into/SKILL.md) | PR, 저장소, 논문, 개념 같은 자료를 종류에 맞는 순서로 설명한다. 퀴즈와 커리큘럼도 만든다 |
 | [visualize](visualize/SKILL.md) | 내용을 인터랙티브 HTML 한 장으로 만든다. 슬라이드, 흐름도, 타임라인, 비교표 등 |
+| [trade-off-make](trade-off-make/SKILL.md) | 설계 결정과 내가 쓴 이유를 트레이드오프 포트폴리오 HTML 한 장에 쌓는다 |
 
 ## 연결
 
 원본은 이 레포에 두고 에이전트 스킬 폴더에서 심볼릭 링크로 연결한다.
 
 ```bash
-for s in root-clean-code-review quick-merge-review harudle-pr-writer eli5 korean-ste into; do
+for s in root-clean-code-review quick-merge-review harudle-pr-writer eli5 korean-ste into trade-off-make; do
   ln -s "$PWD/$s" ~/.codex/skills/$s
   ln -s "$PWD/$s" ~/.claude/skills/$s
 done
