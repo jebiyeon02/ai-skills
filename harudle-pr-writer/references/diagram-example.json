@@ -1,0 +1,16 @@
+{
+  "elements": [
+    {"type": "text", "x": 0, "y": 0, "text": "변경 전: 다시 들어올 때마다", "fontSize": 20},
+    {"type": "rectangle", "id": "a1", "x": 0, "y": 44, "width": 200, "height": 64, "label": {"text": "GET /me"}},
+    {"type": "rectangle", "id": "a2", "x": 280, "y": 44, "width": 260, "height": 64, "label": {"text": "GET /users/{id}/profile"}},
+    {"type": "rectangle", "id": "a3", "x": 620, "y": 44, "width": 200, "height": 64, "label": {"text": "피드 목록 캐시"}},
+    {"type": "arrow", "start": {"id": "a1"}, "end": {"id": "a2"}},
+    {"type": "arrow", "start": {"id": "a2"}, "end": {"id": "a3"}},
+    {"type": "text", "x": 0, "y": 160, "text": "변경 후: 다시 들어올 때", "fontSize": 20},
+    {"type": "rectangle", "id": "b1", "x": 0, "y": 204, "width": 200, "height": 64, "label": {"text": "계정 캐시"}, "tone": "point"},
+    {"type": "rectangle", "id": "b2", "x": 280, "y": 204, "width": 260, "height": 64, "label": {"text": "프로필 캐시"}, "tone": "point"},
+    {"type": "rectangle", "id": "b3", "x": 620, "y": 204, "width": 200, "height": 64, "label": {"text": "피드 목록 캐시"}},
+    {"type": "arrow", "start": {"id": "b1"}, "end": {"id": "b2"}},
+    {"type": "arrow", "start": {"id": "b2"}, "end": {"id": "b3"}}
+  ]
+}

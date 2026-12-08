@@ -2,36 +2,41 @@
 
 아래 예시는 구조, 문장 호흡, 판단 근거를 설명하는 방식의 기준이다. 새 PR에는 실제 변경사항과 사용자가 제공한 고민만 반영하고 예시의 내용을 복사하지 않는다.
 
-````markdown
+예시는 서로 다른 PR에서 절별로 가져왔다. `작업 내용`의 앞부분과 `꼼꼼히 볼 곳`은 프로필 캐시 PR, `고민한 점`은 공유 페이지 PR, 리뷰 질문은 인증 PR의 내용이므로 절 사이의 내용은 이어지지 않는다. 실제 PR에서는 모든 절이 같은 변경을 설명해야 한다.
+
+이 예시는 화면 모양이 달라지지 않은 변경이라 `화면` 절이 없다. `<!-- 다이어그램 이미지 -->` 자리에 들어갈 그림은 [diagram-example.png](diagram-example.png)이고, 그 그림을 만든 도형 목록은 [diagram-example.json](diagram-example.json)이다.
+
+`````markdown
 # ✅ 체크리스트
 
 - [x] merge 타겟 브랜치가 올바르게 설정되었는지 확인하기
 
 # 🚀 작업 내용
 
-- 공유 페이지 UI를 구현했습니다.
-- 공유 링크 생성 API를 연동했습니다.
-- 공유 일기 조회 API를 연동했습니다.
-- Web Share API를 연동해 공유하기 기능을 구현했습니다.
+## 왜 필요했나
 
-## 컴포넌트별 책임
+이전 PR(#673)에서 프로필 피드 목록을 캐시했지만, 마이페이지에 다시 들어올 때마다 여전히 스피너가 보였습니다.
 
-| 컴포넌트 | 책임 |
-|---|---|
-| `DiarySharePage` | URL의 공유 ID를 이용해 공개 일기 조회 상태를 가져오고, 상태에 따라 로딩, 에러, 공유 일기 UI를 표시한다 |
+마이페이지는 주소(`/mypage`)에 회원 id가 없어 `/me`로 내 id를 먼저 조회한 뒤 `/users/{id}/profile`을 순서대로 호출합니다. 피드 목록이 캐시돼 있어도 앞의 두 요청이 끝날 때까지 화면을 그릴 수 없었습니다.
 
-## Custom Hook별 책임
+<!-- 다이어그램 이미지 -->
 
-| Custom Hook | 상태 구분 | 책임 |
-|---|---|---|
-| `useDiaryShare` | 서버 상태 | 공유 ID에 해당하는 공개 일기를 조회하고, 응답 검증과 `idle`, `loading`, `success`, `error` 상태 전환을 관리한다 |
+## 변경 사항
 
-공개 일기 조회는 네트워크 요청과 응답 검증이 필요한 서버 상태이므로 `DiarySharePage`에서 Custom Hook으로 분리했습니다.
+- 마이페이지 계정 조회(`/me`) 결과를 캐시했습니다.
+- 회원 프로필 조회 결과를 `userId` 기준으로 캐시했습니다.
+- 로그아웃, 회원 탈퇴, 약관 거부, 새 로그인 성공 시 계정 캐시를 비우도록 변경했습니다.
+- 캐시가 있을 때 스크롤 위치가 복원되지 않던 문제를 수정했습니다.
 
-```tsx
-const { shareId } = useParams();
-const { sharedDiaryRequest } = useDiaryShare({ shareId });
-```
+### 함께 들어간 변경
+
+- MSW 목 데이터의 내 공개 만화를 60개로 늘렸습니다. 개발 서버에서 프로필 더 보기와 스크롤 복원을 확인하기 위한 변경입니다.
+
+## 검증
+
+- `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm test`: 통과
+- 새로 추가한 E2E 없음: E2E는 실행하지 않았습니다.
+- 수동 확인: MSW 개발 서버에서 마이페이지를 600까지 스크롤한 뒤 만화를 열었다가 뒤로가기 했습니다. 추가 API 요청 없이 600 위치로 복원됐습니다.
 
 ## 고민한 점
 
@@ -85,6 +90,17 @@ if (
 
 # 💬 리뷰 중점사항
 
+## 꼼꼼히 볼 곳
+
+- `domain/user/viewerCache.ts`: 키 없이 현재 로그인한 계정 하나만 보관하는 캐시입니다. 비우는 시점이 빠지면 이전 계정의 마이페이지가 보입니다.
+- `AuthCallbackPage`, `useLogout`: 인증 흐름에서 계정 캐시를 비웁니다.
+- `ProfilePage`: `<main>`을 callback ref로 받도록 바꿔 스크롤 복원 시점이 달라졌습니다.
+
+## 훑어봐도 되는 곳
+
+- `mocks/`의 내 공개 만화 목 데이터: 개수만 늘렸습니다.
+- `useUserFeedsScrollRestore`와 하위 컴포넌트: prop 이름을 `scrollContainerRef`에서 `scrollContainer`로 바꿨습니다.
+
 ## 1. Single-flight 적용 방식이 적절한지 궁금합니다.
 
 처음에는 boolean Lock flag를 이용해 Refresh 요청 자체가 중복되지 않도록 하는 방법을 고려했습니다.
@@ -98,4 +114,4 @@ let refreshRequest: Promise<void> | null = null;
 ```
 
 현재와 같이 하나의 Promise를 공유하는 방식이 Refresh Token Rotation 환경에서 적절한 해결 방법인지 의견을 받고 싶습니다.
-````
+`````
